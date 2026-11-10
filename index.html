@@ -93,13 +93,14 @@ body:not(.viewer) .view-only{display:none!important}
 .playhead{transition:background .15s,border-color .15s}
 .playhead .state{font-size:13px;color:var(--muted);min-height:18px}
 .playhead .row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.playhead .num{font-family:var(--cond);font-weight:700;font-size:56px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.playhead .num{font-family:var(--cond);font-weight:700;font-size:44px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
 .playhead .num small{font-family:var(--body);font-size:13px;font-weight:500;margin-left:8px;color:var(--muted);letter-spacing:0}
 .playhead.active{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));border-color:var(--gold);color:#18181B}
 .playhead.active .state,.playhead.active .num small{color:#18181B;font-weight:600}
 .playhead.active .btn{background:rgba(24,24,27,.12);border-color:rgba(24,24,27,.35);color:#18181B}
 .playhead.active .btn:hover{border-color:#18181B}
-.markbtn{width:100%;background:var(--text);color:#18181B;border:0;border-radius:10px;padding:12px 14px;font-family:var(--cond);font-weight:700;font-size:22px;display:flex;justify-content:space-between;align-items:center}
+.markbtn{width:100%;background:var(--text);color:#18181B;border:0;border-radius:10px;padding:9px 14px;font-family:var(--cond);font-weight:700;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.markbtn[hidden]{display:none}
 .markbtn .k{font-family:var(--body);font-size:12px;font-weight:600;background:#D4D4D8;padding:2px 8px;border-radius:4px}
 
 fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -246,6 +247,106 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
 .tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
 .tour-dots i.on{background:var(--gold)}
 #tourBack[hidden]{display:none}
+
+body.no-pace .pace-only{display:none!important}
+body.no-review .review-only{display:none!important}
+
+/* shared half and last two minutes bar */
+.ctxbar{display:flex;gap:8px;align-items:stretch}
+.ctxbar .half{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 10px 7px 14px;background:var(--bg2)}
+.ctxbar strong{font-family:var(--cond);font-size:18px;font-weight:600}
+.ctxbar .seg button{padding:5px 11px;font-weight:600}
+.ctxbar .seg button[aria-pressed="true"]{background:var(--gold);color:#18181B}
+.ctxbar .two{flex:1;padding:7px 10px 7px 14px}
+.ctxbar .two strong{font-size:18px}
+
+/* pace strip (from Game Pace) */
+.pace{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;transition:background .15s,border-color .15s}
+.pace .top2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.pace .state{font-size:12px;color:var(--muted);min-height:16px}
+.pace .num{font-family:var(--cond);font-weight:700;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
+.pace .num small{font-size:18px;font-weight:600;margin-left:3px;color:var(--muted)}
+.pace .bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--gold);width:0}
+.pace.running{background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));border-color:var(--gold);color:#18181B}
+.pace.running .state,.pace.running .num small{color:#18181B;font-weight:600}
+.pace.running .bar{background:rgba(24,24,27,.18)} .pace.running .bar i{background:#18181B}
+.pace.over .num{color:var(--bad)} .pace.running.over .num{color:#7E1410}
+.measure{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mbtn{border:1px solid var(--line);background:var(--bg2);border-radius:8px;padding:6px 7px 5px;text-align:left;display:flex;flex-direction:column;gap:1px;color:var(--text);min-width:0}
+.mbtn:hover{border-color:var(--gold)}
+.mbtn .k{font-family:var(--cond);font-weight:700;font-size:12px;background:var(--bg);color:var(--gold-hi);border-radius:4px;padding:0 6px;align-self:flex-start}
+.mbtn .l{font-weight:600;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtn .lim{font-size:11px;color:var(--muted)}
+.mbtn.active{background:#18181B;border-color:#18181B;color:var(--gold-hi)}
+.mbtn.active .lim{color:var(--gold)}
+.r4p{background:var(--text);color:#18181B;border:0;border-radius:8px;padding:7px 12px;font-family:var(--cond);font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.r4p .k{font-family:var(--body);font-size:12px;font-weight:600;background:#D4D4D8;padding:1px 8px;border-radius:4px}
+.r4p:disabled{opacity:.3;cursor:default}
+.pace.running .r4p{background:#18181B;color:var(--gold-hi)}
+.pace.running .r4p .k{background:var(--gold);color:#18181B}
+.pace.running .mbtn{background:rgba(24,24,27,.1);border-color:rgba(24,24,27,.3);color:#18181B}
+.pace.running .mbtn .lim{color:#3A3418}
+.pace.running .mbtn.active{background:#18181B;color:var(--gold-hi)}
+
+/* timeline */
+.timeline{position:relative;height:34px;margin-top:8px;background:var(--bg2);border:1px solid var(--line);border-radius:6px;cursor:pointer;overflow:hidden}
+.timeline.empty{display:none}
+.tl-pre{position:absolute;top:0;bottom:0;left:0;background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.04) 5px 10px);border-right:1px solid var(--line2)}
+.tl-half{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed var(--line2)}
+.tl-play{position:absolute;top:4px;height:14px;width:4px;margin-left:-2px;border-radius:1px;background:var(--gold)}
+.tl-play.neg{background:var(--bad)} .tl-play.pos{background:var(--ok)}
+.tl-pace{position:absolute;top:22px;height:7px;min-width:3px;border-radius:2px;background:#6B6B73}
+.tl-pace.over{background:var(--bad)}
+.tl-pace.rv{outline:1px solid var(--gold);outline-offset:1px}
+.tl-head{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--text);pointer-events:none}
+.tl-legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:4px;flex-wrap:wrap}
+.tl-legend i{display:inline-block;width:10px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+
+/* tabs and pace pane */
+.tabs{display:flex;gap:14px;margin-right:auto;align-items:flex-end}
+.tab{background:none;border:0;border-bottom:2px solid transparent;font-family:var(--cond);font-size:26px;font-weight:700;color:var(--muted);padding:0 2px 2px;letter-spacing:.3px}
+.tab small{font-family:var(--body);font-size:13px;font-weight:600;margin-left:6px;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--gold-hi);border-color:var(--gold)}
+.pane[hidden]{display:none}
+.pacegrid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:1000px){.pacegrid{grid-template-columns:1fr}}
+.stats{width:100%;border-collapse:separate;border-spacing:0;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stats td{padding:7px 10px;border-top:1px solid var(--line);font-size:14px}
+.stats tr:first-child td{border-top:0}
+.stats tr.main td{background:var(--panel2);font-weight:600;color:var(--gold-hi)}
+.stats .v{font-family:var(--cond);font-weight:700;font-size:21px;text-align:right;font-variant-numeric:tabular-nums;width:70px}
+.stats .n{color:var(--muted);font-size:12px;text-align:right;width:40px}
+.stats .lim{color:var(--muted);font-size:12px;white-space:nowrap;width:70px}
+.stats .lim input{width:44px;padding:2px 4px;text-align:right;font-family:var(--cond);font-weight:600;font-size:15px;border-color:var(--gold-deep)}
+.ok{color:var(--ok)} .bad{color:var(--bad)} .none{color:#5C5C64}
+.paceside{display:flex;flex-direction:column;gap:10px}
+.paceside .hint{font-size:12px;color:var(--muted)}
+.tmpl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.tmpl input{padding:5px 8px;flex:1;min-width:160px;font-size:14px}
+table.pl{min-width:760px}
+.pl td{vertical-align:middle}
+.pl .dur{font-family:var(--cond);font-weight:700;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl select{padding:4px 5px;font-size:13px}
+.pl input.cm{width:100%;border:1px solid transparent;padding:6px 8px;background:var(--bg2)}
+.pl input.cm:hover{border-color:var(--line2)}
+.pl input.cm.edited{border-color:var(--gold-deep)}
+.pl tr.isover td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
+input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
+
+/* export */
+.export{grid-column:1 / -1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.export h2{font-family:var(--cond);font-size:26px;margin:0 0 4px;font-weight:700;color:var(--gold-hi);letter-spacing:.3px}
+.export .lede{font-size:13px;color:var(--muted);margin:0 0 12px}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.excard{border:1px solid var(--line);border-radius:8px;background:var(--bg2);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.excard .t{font-weight:600;font-size:14px}
+.excard .t small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
+.excard .r{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.excard select{padding:5px 6px;font-size:13px}
+.excard label{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.layout{display:flex}
+.layout button{padding:4px 10px!important;font-size:13px!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -254,6 +355,11 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
 <header class="top">
   <h1 class="brand" style="margin:0"><img src="data:image/png;base64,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" alt="IFAF, International Federation of American Football"><span class="app">Game Review<small class="view-only">Official view</small></span></h1>
   <div class="meta">
+    <div class="seg layout edit-only" role="group" aria-label="What to do in this pass" id="layoutSeg">
+      <button data-l="both" aria-pressed="true" title="Review and pace in one pass">Review + Pace</button>
+      <button data-l="review" aria-pressed="false">Review</button>
+      <button data-l="pace" aria-pressed="false">Pace</button>
+    </div>
     <div class="edit-only">Game start: <b id="metaStart">not set</b></div>
     <div>Plays: <b id="metaCount">0</b></div>
     <button id="btnTour" class="edit-only" title="Show the quick tour again">Tour</button>
@@ -288,6 +394,9 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
       <div class="focuswarn" id="focusWarn">Shortcuts paused: click outside the video to resume them</div>
     </div>
 
+    <div class="timeline empty" id="timeline" title="Click to go to that moment"><div id="tlInner"></div><div class="tl-head" id="tlHead"></div></div>
+    <div class="tl-legend" id="tlLegend"><span class="review-only"><i style="background:var(--gold)"></i>Remarked play</span><span class="pace-only"><i style="background:#6B6B73"></i>Pace</span><span class="pace-only"><i style="background:var(--bad)"></i>Pace over limit</span></div>
+
     <div class="transport">
       <button class="btn" id="btnPlay" title="Play or pause (spacebar)">Play</button>
       <button class="btn" data-nudge="-5" title="Left arrow">−5 s</button>
@@ -316,30 +425,45 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
   </section>
 
   <aside class="panel">
+    <!-- Reviewer: half and last two minutes, shared by review and pace -->
+    <div class="ctxbar edit-only" id="ctxBar">
+      <div class="half" id="halfBox"><strong>Half</strong>
+        <div class="seg" role="group" aria-label="Half"><button id="half1" aria-pressed="true" title="H">1st</button><button id="half2" aria-pressed="false" title="H">2nd</button></div>
+      </div>
+      <div class="two pace-only" id="twoBox"><div><strong>Last 2 min</strong><div class="sub">T key</div></div>
+        <button class="switch" id="twoSwitch" aria-pressed="false" aria-label="Last 2 minutes tag"></button>
+      </div>
+    </div>
+
+    <!-- Reviewer: pace strip -->
+    <div class="pace pace-only edit-only" id="pacePanel">
+      <div class="top2">
+        <div><div class="state" id="clockState">Ready to measure</div><div class="num" id="clockNum">0.0<small>s</small></div></div>
+      </div>
+      <div class="bar"><i id="clockBar"></i></div>
+      <div class="measure" id="measure"></div>
+      <button class="r4p" id="btnR4P" disabled>Ready for play <span class="k">Enter</span></button>
+    </div>
+
     <!-- Reviewer: play form -->
-    <div class="edit-only panel" id="formPanel">
+    <div class="edit-only panel review-only" id="formPanel">
       <div class="card playhead" id="playHead">
         <div class="state" id="playState">Press M when a play worth a remark starts</div>
         <div class="row">
           <div class="num" id="playTc">—</div>
-          <button class="btn" id="btnRetime" title="Move this play to the current video time">Use current time</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
+            <button class="btn pace-only" id="btnFromR4P" title="Start the play at the last ready for play you measured, so the link shows the whole down">From last R4P</button>
+            <button class="btn" id="btnRetime" title="Move this play to the current video time">Use current time</button>
+          </div>
         </div>
       </div>
       <button class="markbtn" id="btnMark">Mark play <span class="k">M</span></button>
 
       <fieldset id="form" disabled>
-        <div class="split">
-          <div class="fld"><div class="lbl">Play type</div>
-            <div class="seg" role="group" aria-label="Play type" id="fType">
-              <button data-v="Rules" aria-pressed="false">Rules</button>
-              <button data-v="Mechanics" aria-pressed="false">Mechanics</button>
-            </div>
-          </div>
-          <div class="fld"><div class="lbl">Half <span>H</span></div>
-            <div class="seg" role="group" aria-label="Half" id="fHalf">
-              <button data-v="1" aria-pressed="true">1st</button>
-              <button data-v="2" aria-pressed="false">2nd</button>
-            </div>
+        <div class="fld"><div class="lbl">Play type</div>
+          <div class="seg" role="group" aria-label="Play type" id="fType">
+            <button data-v="Rules" aria-pressed="false" style="flex:1">Rules</button>
+            <button data-v="Mechanics" aria-pressed="false" style="flex:1">Mechanics</button>
           </div>
         </div>
         <div class="fld"><div class="lbl">Position <span>one or more</span></div><div class="chips" id="fPos"></div></div>
@@ -359,8 +483,8 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
           <button class="btn" id="btnCancel" title="Esc">Cancel</button>
         </div>
       </fieldset>
-      <div class="keys">M marks a play and pauses the video. Esc leaves a field, then cancels. F full screen, hold Z to zoom.</div>
     </div>
+    <div class="keys edit-only"><span class="review-only">M marks a play. </span><span class="pace-only">1 to 4 start a pace measurement, Enter is the ready for play. </span>H half, Esc cancels, F full screen, hold Z to zoom.</div>
 
     <!-- Official: current play -->
     <div class="view-only panel">
@@ -383,31 +507,66 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
 
   <section class="log">
     <div class="loghead" id="logHead">
-      <h2>Plays</h2>
-      <div class="expgrp edit-only">
-        <span class="exlbl">Game Review plays <small>columns A to G</small></span>
-        <select id="scopeRows" aria-label="Rows to copy"><option value="all">All, with END OF HALF</option><option value="1">1st half</option><option value="2">2nd half</option></select>
-        <button class="btn" id="btnCopyRows">Copy</button>
+      <div class="tabs" role="tablist">
+        <button class="tab review-only" role="tab" data-tab="plays" aria-selected="true">Plays<small id="cntPlays">0</small></button>
+        <button class="tab pace-only" role="tab" data-tab="pace" aria-selected="false">Pace<small id="cntPace">0</small></button>
       </div>
       <button class="btn edit-only" id="btnCopyView" title="Link to the official view, to send with the review file">Copy official view link</button>
     </div>
-    <div class="filters" id="filters"></div>
-    <div class="tablewrap" id="logWrap"></div>
-    <div class="foot">
-      <span class="hint">Click a timecode to go to that moment in the video.</span>
-      <span class="spacer"></span>
-      <button class="btn danger edit-only" id="btnClear">Delete all plays</button>
+
+    <div class="pane" id="panePlays">
+      <div class="filters" id="filters"></div>
+      <div class="tablewrap" id="logWrap"></div>
+      <div class="foot">
+        <span class="hint">Click a timecode to go to that moment in the video.</span>
+        <span class="spacer"></span>
+        <button class="btn danger edit-only" id="btnClear">Delete all plays</button>
+      </div>
+    </div>
+
+    <div class="pane" id="panePace" hidden>
+      <div class="pacegrid">
+        <div class="paceside">
+          <table class="stats" id="stats"></table>
+          <div class="hint edit-only">Limits are in seconds and can be edited here. A value is fine when it is below its limit.</div>
+          <div class="tmpl edit-only"><label for="tmplInput">Base comment</label><input id="tmplInput" spellcheck="false"><span>{s} seconds, {type} play type</span></div>
+        </div>
+        <div>
+          <div class="tablewrap" id="paceWrap"></div>
+          <div class="foot">
+            <span class="hint edit-only">Tick In review for the measurements you want in the feedback: they are added to the Game Review rows when you copy them.</span>
+            <span class="spacer"></span>
+            <button class="btn edit-only" id="btnRvOver" title="Tick In review for every measurement over its limit">Tick all over limit</button>
+            <button class="btn danger edit-only" id="btnClearPace">Delete all measurements</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="details" id="details">
     <div class="dhead">
       <h2>Game details and notes</h2>
-      <button class="btn edit-only" id="btnCopyHead" title="Column B, rows 1 to 16 of the Game Review sheet">Copy for column B</button>
     </div>
     <div class="dgrid">
       <div class="dcol" id="dInfo"></div>
       <div class="dcol" id="dNotes"></div>
+    </div>
+  </section>
+
+  <section class="export edit-only" id="exportSec">
+    <h2>Copy to the review sheet</h2>
+    <p class="lede">Each button copies one block in the column order of the IFAF sheets. Click the cell shown and paste.</p>
+    <div class="exgrid">
+      <div class="excard review-only"><div class="t">Game Review plays<small>Columns A to G, paste at A19</small></div>
+        <label class="pace-only"><input type="checkbox" id="incPace"> Include pace measurements ticked In review</label>
+        <div class="r"><select id="scopeRows" aria-label="Rows to copy"><option value="all">All, with END OF HALF</option><option value="1">1st half</option><option value="2">2nd half</option></select><button class="btn primary" id="btnCopyRows">Copy</button></div></div>
+      <div class="excard"><div class="t">Game details and notes<small>Column B, paste at B1</small></div>
+        <div class="r"><button class="btn primary" id="btnCopyHead">Copy</button></div></div>
+      <div class="excard pace-only"><div class="t">Tempo averages<small>Game Review sheet, paste at E7</small></div>
+        <div class="r"><label>Decimal <select id="decSep"><option value=".">point</option><option value=",">comma</option></select></label><button class="btn primary" id="btnCopyAvg">Copy</button></div></div>
+      <div class="excard pace-only"><div class="t">Game Tempo Log<small>Half, Play Type and seconds, paste at column A</small></div>
+        <div class="r"><select id="scopeTl" aria-label="Tempo log scope"><option value="all">All</option><option value="over">Over limit</option></select><button class="btn primary" id="btnCopyTl">Copy</button></div></div>
     </div>
   </section>
 </main>
@@ -417,6 +576,7 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
     <p class="toc-h">On this page</p>
     <a href="#a-purpose">Purpose</a>
     <a href="#a-workflow">Reviewer workflow</a>
+    <a href="#a-pace">Pace in the same pass</a>
     <a href="#a-keys">Keyboard</a>
     <a href="#a-zoom">Full screen and zoom</a>
     <a href="#a-export">Export to the review sheet</a>
@@ -432,19 +592,29 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
 
     <h3 id="a-purpose">Purpose</h3>
     <p>IFAF video supervisors comment on selected plays: the timecode, a link to that moment, the play type, the position or positions involved, the rule or situation, a grade and a written comment. Typing timecodes by hand and switching between the video and the spreadsheet is slow and error prone. This tool reads the timecode straight from the player, keeps the categories of the review sheet as fixed choices, and copies everything back into the sheet in its own column order.</p>
-    <p>It is a companion to Game Pace and works the same way: same look, same player controls, same backups. The two are separate tools for now.</p>
+    <p>Since version 2.0 it also includes Game Pace, so review and pace are done in a single pass of the video with one set of shortcuts and one backup file. Reviewers who only need one of the two choose Review or Pace at the top of the page and the other part is hidden.</p>
 
     <h3 id="a-workflow">Reviewer workflow</h3>
     <p>Load the game, set the game start, and watch. When a play deserves a remark, press <kbd>M</kbd>: the video pauses and a new play opens in the form with the current timecode. Choose Rules or Mechanics, one or more positions, the application code when it applies (usually for Rules), the grade, and write the comment. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves. To remark on a second official in the same play, use <strong>Save + same play</strong>: it saves and opens a new remark with the same timecode, play type and half.</p>
     <p>Every play in the list can be edited or deleted. Edit loads it back into the form; while editing you can move it to the current video time. Delete has a short undo window. The position filter above the list shows the remarks for one official, together with the ones addressed to the whole crew, which helps when writing the notes for each position.</p>
     <p>Game details (reviewer, supervisor, date, crew) and the general and per-position notes live at the bottom of the page. Reviewer and supervisor are remembered for the next game.</p>
 
+    <h3 id="a-pace">Pace in the same pass</h3>
+    <p>The pace strip in the right panel works exactly like Game Pace: <kbd>1</kbd> to <kbd>4</kbd> start a measurement of that type when a play ends, <kbd>Enter</kbd> marks the ready for play and logs it, and <kbd>T</kbd> tags the last two minutes. Measurements use video time, so pausing to write a remark in the middle of one does not change the result.</p>
+    <p>The half is shared: <kbd>H</kbd> sets it for the next plays and the next measurements at once. The Pace tab shows the averages against their limits, which can be edited right in the table, and the list of measurements, where half, type, tag and comment can be corrected.</p>
+    <p>Pace measurements stay separate from the remarked plays. When one deserves to be in the feedback, tick <strong>In review</strong>: it is then added to the Game Review rows when they are copied, as a Mechanics row graded IM or CM with the base comment, in time order, and the position is left for the reviewer to fill in. <strong>Tick all over limit</strong> does it for every measurement at or above its limit.</p>
+    <p>When a remark refers to the down that has just been measured, <strong>From last R4P</strong> in the play form moves the play to that ready for play, so the link shows the whole down from the signal.</p>
+    <p>Game Pace and this tool are served from the same address, so when a game that was timed in Game Pace is opened here, its measurements are brought in automatically. Game Pace backups can also be loaded with Load review.</p>
+
     <h3 id="a-keys">Keyboard</h3>
     <div class="tablewrap"><table class="dtable"><tbody>
       <tr><td><kbd>M</kbd></td><td>Mark a play at the current time and pause the video.</td></tr>
       <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Save the play in the form, also while typing the comment.</td></tr>
-      <tr><td><kbd>Esc</kbd></td><td>Leave the field you are typing in; pressed again, cancel the play in the form.</td></tr>
-      <tr><td><kbd>H</kbd></td><td>Switch between 1st and 2nd half for the next plays.</td></tr>
+      <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd></td><td>Start a pace measurement: Regular, After TD, After XP or CoP, After Flag. Another number while timing switches the type.</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Mark the ready for play and log the measurement.</td></tr>
+      <tr><td><kbd>T</kbd></td><td>Turn the last two minutes tag on or off for the next measurements.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Leave the field you are typing in; then cancel the pace measurement in progress; then discard the play in the form.</td></tr>
+      <tr><td><kbd>H</kbd></td><td>Switch between 1st and 2nd half for the next plays and measurements. It also turns the last two minutes tag off.</td></tr>
       <tr><td><kbd>Space</kbd></td><td>Play or pause.</td></tr>
       <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Rewind or skip 5 seconds; with Shift, 1 second.</td></tr>
       <tr><td><kbd>,</kbd> <kbd>.</kbd></td><td>Step back or forward 0.2 seconds, for frame-by-frame plays.</td></tr>
@@ -459,6 +629,7 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
 
     <h3 id="a-export">Export to the review sheet</h3>
     <p><strong>Plays.</strong> Copy places the plays on the clipboard as columns A to G of the Game Review sheet, in time order, ready to paste at A19. Column B is a self-contained link formula to that second of the video, so it works no matter how column A is formatted. The scope selector copies everything with an END OF HALF row between halves, or only one half, for templates where the END OF HALF row is already in place. Line breaks inside a comment are turned into spaces so each play stays on one row.</p>
+    <p><strong>Tempo.</strong> Tempo averages copies the six values of the tempo block in sheet order, to paste at E7, with point or comma as decimal separator. Game Tempo Log copies Half, Play Type and seconds for every measurement, or only those over the limit, to paste at column A of that sheet.</p>
     <p><strong>Game details and notes.</strong> Copy for column B places 16 lines ready to paste at B1: reviewer, supervisor, game link, start time, date, the four crew names in rows 7 to 10, and the general and per-position notes in rows 12 to 16. Rows 6, 11 and the tempo block in columns D and E are not touched.</p>
 
     <h3 id="a-official">Official view</h3>
@@ -476,7 +647,8 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
   "key": "yt:-1iW9TCiZA0",
   "src": { "kind": "yt", "id": "-1iW9TCiZA0", "url": "https://www.youtube.com/watch?v=-1iW9TCiZA0" },
   "start": 338,             // game start in video seconds, or null
-  "half": 1,                // half applied to new plays
+  "half": 1,                // half applied to new plays and measurements
+  "two": false,             // last two minutes tag on
   "info": { "reviewer": "", "supervisor": "", "date": "",
             "crew":  { "R": "", "DJ": "", "FJ": "", "SJ": "" },
             "notes": { "general": "", "R": "", "DJ": "", "FJ": "", "SJ": "" } },
@@ -488,9 +660,14 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
       "grade": "NC",
       "comment": "…",
       "marks": [] }         // reserved for drawings over the video
+  ],
+  "pace": [                 // Game Pace measurements, same fields as Game Pace
+    { "id": "p1x2y3", "t0": 577.4, "t1": 598.6, "type": "nf", "two": false, "half": 1,
+      "comment": null,      // null means "use the base comment"
+      "rv": false }         // ticked In review
   ]
 }</code></pre>
-    <p>Sessions are saved in localStorage under <code>review:&lt;key&gt;</code>, the last one opened under <code>review:last</code>, reviewer settings under <code>review:settings</code>, and the review loaded in the official view under <code>review:viewer</code>. A backup wraps the session as <code>{"app":"ifaf-game-review","v":1,"session":{…}}</code>. The <code>marks</code> list is empty in this version and is kept so that drawings can be added later without breaking older review files.</p>
+    <p>Sessions are saved in localStorage under <code>review:&lt;key&gt;</code>, the last one opened under <code>review:last</code>, reviewer settings under <code>review:settings</code>, and the review loaded in the official view under <code>review:viewer</code>. A backup wraps the session as <code>{"app":"ifaf-game-review","v":2,"session":{…}}</code>; version 1 files, without pace, still load. Pace limits and the base comment live in <code>review:settings</code>, independent of Game Pace. The <code>marks</code> list is empty in this version and is kept so that drawings can be added later without breaking older review files.</p>
 
     <h3 id="a-extend">Changing or extending it</h3>
     <p>The categories live in four constants at the top of the script: <code>POS</code> for positions, <code>GRADES</code> for grades with their meaning and whether they read as positive, negative or neutral, <code>FOULS</code> and <code>SITUATIONS</code> for the application codes of the Rule Key. Keep existing IDs when renaming labels, so saved reviews still load. If the session format changes, increase the backup version and keep the loader able to read older files.</p>
@@ -498,6 +675,7 @@ kbd{font-family:var(--cond);font-weight:700;font-size:14px;background:var(--pane
 
     <h3 id="a-versions">Version history</h3>
     <div class="tablewrap"><table class="dtable"><tbody>
+      <tr><td>2.0</td><td>November 2026</td><td>Game Pace built in: pace strip with the same shortcuts, shared half, Pace tab with editable limits, In review option for measurements, tempo exports, automatic import of Game Pace data, timeline of plays and pace under the video, Review, Pace or both at the top.</td></tr>
       <tr><td>1.0</td><td>October 2026</td><td>First release. Play marking from the video, review sheet categories, editable list with position filter, game details and notes, copy to the review sheet, full screen and zoom, official view with stop at each play and comments over the video, autosave and backups.</td></tr>
     </tbody></table></div>
     <p class="credit">Concept and functional design by Mariano Viotto, IFAF Video Supervisor. Built with Claude (Anthropic).</p>
@@ -568,6 +746,25 @@ const SITUATIONS = [
   ['TIMING','Game clock or play clock'],['SACK','Sack calls'],['CATCH','Catch or incomplete'],['FUMBLE','Fumbles'],
   ['SPOT','Spots, especially around the ML and GL'],['OOB','Runner on the sideline or not']
 ];
+// Game Pace measurement types. Internal IDs (nf, td, xp, fo) are the ones of Game Pace,
+// so its saved measurements and backups load unchanged.
+const TYPES = {
+  nf:{label:'Regular',         short:'Regular',  key:'1', get limit(){ return limits.nf; }},
+  td:{label:'After Touchdown', short:'After TD', key:'2', get limit(){ return limits.td; }},
+  xp:{label:'After CoP',       short:'XP / COP', key:'3', get limit(){ return limits.xp; }},
+  fo:{label:'After Flag',      short:'Flag',     key:'4', get limit(){ return limits.fo; }}
+};
+// Rows of the tempo block of the Game Review sheet (D7:E12), in sheet order.
+const STATS = [
+  {id:'nf',  label:'Regular',         f:e=>e.type==='nf' && !e.two},
+  {id:'two', label:'Regular (<2:00)', f:e=>e.type==='nf' && e.two},
+  {id:'td',  label:'After Touchdown', f:e=>e.type==='td'},
+  {id:'xp',  label:'After CoP',       f:e=>e.type==='xp'},
+  {id:'fo',  label:'After Flag',      f:e=>e.type==='fo'},
+  {id:'all', label:'Overall',         f:()=>true, main:true}
+];
+const DEFAULT_LIMITS = {all:20, td:20, xp:30, nf:20, fo:45, two:20};
+const DEFAULT_TMPL = '{s} sec on {type}';
 const posName = id => (POS.find(p=>p.id===id)||{name:id}).name;
 const gradeOf = id => GRADES.find(g=>g.id===id) || {id, k:'neu', txt:''};
 
@@ -577,6 +774,9 @@ document.body.classList.toggle('viewer', VIEW);
 
 let S = blankState();
 let settings = loadSettings();
+let limits = sanitizeLimits(settings.limits);
+let run = null;            // pace measurement in progress: {type, t0}
+let lastDeletedPace = null;
 let player = null;
 let draft = null;          // play being written: {editId|null, t, half, type, pos[], app, grade, comment}
 let lastDeleted = null;
@@ -587,21 +787,32 @@ let lastT = null;
 let stopGuard = -1;      // official view: a play already stopped at is not stopped at again
 
 function blankInfo(){ return {reviewer:'', supervisor:'', date:'', crew:{R:'',DJ:'',FJ:'',SJ:''}, notes:{general:'',R:'',DJ:'',FJ:'',SJ:''}}; }
-function blankState(){ return {key:null, src:null, start:null, half:1, info:blankInfo(), entries:[]}; }
+function blankState(){ return {key:null, src:null, start:null, half:1, two:false, info:blankInfo(), entries:[], pace:[]}; }
 function normalize(s){
   const o = Object.assign(blankState(), s||{});
   const bi = blankInfo(), si = o.info||{};
   o.info = Object.assign(bi, si, {crew:Object.assign(bi.crew, si.crew||{}), notes:Object.assign(bi.notes, si.notes||{})});
   o.entries = (o.entries||[]).map(e=>Object.assign({half:1, type:'', pos:[], app:'', grade:'', comment:'', marks:[]}, e));
+  o.pace = (o.pace||[]).map(normPace);
   return o;
 }
+// In the official view the limits and base comment come from the review file, so the
+// official sees the same colors and comments as the reviewer.
+function adoptReviewSettings(){ if(!VIEW) return; if(S.limits) limits=sanitizeLimits(S.limits); if(S.tmpl) settings.tmpl=S.tmpl; }
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+function normPace(e){ return Object.assign({half:1, two:false, comment:null, rv:false}, e); }
 
 /* ---------- storage ---------- */
 function loadSettings(){
-  const d={reviewer:'', supervisor:'', scopeRows:'all', stop:true, cap:true};
+  const d={reviewer:'', supervisor:'', scopeRows:'all', stop:true, cap:true, tmpl:DEFAULT_TMPL, scopeTl:'all', dec:'.', layout:'both', incPace:true, tab:'plays'};
   try{ return Object.assign(d, JSON.parse(localStorage.getItem('review:settings')||'{}')); }catch(e){ return d; }
 }
-function saveSettings(){ try{ localStorage.setItem('review:settings', JSON.stringify(settings)); }catch(e){} }
+function sanitizeLimits(src){
+  const out=Object.assign({}, DEFAULT_LIMITS);
+  if(src) for(const k in DEFAULT_LIMITS){ const v=+src[k]; if(v>0 && v<=600) out[k]=v; }
+  return out;
+}
+function saveSettings(){ if(VIEW) return; try{ localStorage.setItem('review:settings', JSON.stringify(settings)); }catch(e){} }
 function save(){
   if(VIEW){ try{ localStorage.setItem('review:viewer', JSON.stringify(S)); }catch(e){} return; }
   if(!S.key) return;
@@ -652,7 +863,7 @@ function ensureYT(){
   });
   return ytPromise;
 }
-function teardown(){ if(player && player.destroy) player.destroy(); player=null; $('playerHost').innerHTML=''; }
+function teardown(){ if(player && player.destroy) player.destroy(); player=null; run=null; $('playerHost').innerHTML=''; }
 function ytIdFrom(url){
   url=String(url||'').trim();
   if(/^[\w-]{11}$/.test(url)) return url;
@@ -682,6 +893,7 @@ function loadYouTube(id){
       }});
     player={
       time:()=>(p.getCurrentTime ? p.getCurrentTime() : 0)||0,
+      duration:()=>(p.getDuration ? p.getDuration() : 0)||0,
       seek:t=>p.seekTo && p.seekTo(Math.max(0,t), true),
       toggle:()=>{ if(!p.getPlayerState) return; p.getPlayerState()===1 ? p.pauseVideo() : p.playVideo(); },
       pause:()=>p.pauseVideo && p.pauseVideo(),
@@ -699,7 +911,7 @@ function loadLocal(file){
   v.addEventListener('play',updatePlayBtn); v.addEventListener('pause',updatePlayBtn);
   v.addEventListener('loadedmetadata',()=>applyRate(currentRate));
   player={
-    time:()=>v.currentTime, seek:t=>{v.currentTime=Math.max(0,t);},
+    time:()=>v.currentTime, duration:()=>v.duration||0, seek:t=>{v.currentTime=Math.max(0,t);},
     toggle:()=>{ v.paused ? v.play() : v.pause(); }, pause:()=>v.pause(), playing:()=>!v.paused,
     rate:r=>{v.playbackRate=r;}, destroy:()=>{ URL.revokeObjectURL(v.src); }
   };
@@ -712,8 +924,21 @@ function openSession(key, src){
   S=stored || blankState();
   S.key=key; S.src=src;
   if(!stored){ S.info.reviewer=settings.reviewer||''; S.info.supervisor=settings.supervisor||''; }
+  const got=importPaceFromBrowser();
   draft=null; save(); renderAll();
-  if(stored && stored.entries.length) toast('Review restored: '+stored.entries.length+' plays.');
+  if(got) toast(got+' pace measurements brought in from Game Pace for this video.');
+  else if(stored && (stored.entries.length||stored.pace.length)) toast('Review restored: '+stored.entries.length+' plays, '+stored.pace.length+' pace measurements.');
+}
+// Game Pace runs on the same address, so its saved measurements for this video are readable here.
+function importPaceFromBrowser(){
+  if(VIEW || !S.key || S.pace.length) return 0;
+  try{
+    const raw=localStorage.getItem('pace:'+S.key); if(!raw) return 0;
+    const ps=JSON.parse(raw); if(!ps || !Array.isArray(ps.entries) || !ps.entries.length) return 0;
+    S.pace=ps.entries.map(normPace);
+    if(S.start==null && ps.start!=null) S.start=ps.start;
+    return S.pace.length;
+  }catch(e){ return 0; }
 }
 function loadFromInput(){
   const id=ytIdFrom($('ytUrl').value);
@@ -723,9 +948,140 @@ function loadFromInput(){
   if(document.activeElement) document.activeElement.blur();
 }
 
+/* ---------- pace (from Game Pace) ---------- */
+const pdur = e => e.t1 - e.t0;
+const limitFor = (type, two) => (type==='nf' && two) ? limits.two : TYPES[type].limit;
+const isOver = e => pdur(e) >= limitFor(e.type, e.two);
+const limitOfStat = st => limits[st.id];
+function typeText(e){ return TYPES[e.type].label + (e.two ? ' (<2:00)' : ''); }
+function tempoType(e){ return (e.type==='nf' && e.two) ? 'Regular (<2:00)' : TYPES[e.type].label; }
+function autoComment(e){ return (settings.tmpl||DEFAULT_TMPL).split('{s}').join(Math.round(pdur(e))).split('{type}').join(typeText(e)); }
+function paceComment(e){ return e.comment!=null ? e.comment : autoComment(e); }
+const paceOn = () => settings.layout!=='review';
+const reviewOn = () => settings.layout!=='pace';
+function startMeasure(type){
+  if(VIEW || !paceOn()) return;
+  if(!player){ toast('Load a video first.', {err:true}); return; }
+  if(run){ run.type=type; renderMeasure(); updateClock(); return; }
+  const t=player.time();
+  if(S.start!=null && t<S.start){ toast('This point is before the game start.', {err:true}); return; }
+  run={type, t0:t}; renderMeasure(); updateClock();
+}
+function stopMeasure(){
+  if(!run){ toast('No pace measurement in progress.'); return; }
+  const t1=player.time();
+  if(t1-run.t0<0.3){ toast('The R4P is before or right on top of the start. Move the video forward or cancel with Esc.', {err:true}); return; }
+  const e={id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5), t0:run.t0, t1, type:run.type, two:!!S.two, half:S.half||1, comment:null, rv:false};
+  S.pace.push(e); run=null; save(); renderPace(); renderMeasure(); renderTimeline(); updateClock(); renderForm();
+  const lim=limitFor(e.type,e.two);
+  toast(TYPES[e.type].label+': '+pdur(e).toFixed(1)+' s'+(pdur(e)>=lim?'  (over the '+lim+' s limit)':''));
+}
+function cancelMeasure(){ if(run){ run=null; renderMeasure(); updateClock(); toast('Pace measurement canceled.'); return true; } return false; }
+function toggleTwo(){ if(VIEW||!paceOn()) return; S.two=!S.two; save(); renderHalf(); }
+function lastR4P(){
+  if(!player) return null;
+  const t=draft ? draft.t : player.time();
+  let best=null; S.pace.forEach(e=>{ if(e.t1<=t+0.5 && (best==null || e.t1>best)) best=e.t1; });
+  return best;
+}
+function renderMeasure(){
+  if(VIEW) return;
+  $('measure').innerHTML=Object.entries(TYPES).map(([id,t])=>
+    `<button class="mbtn${run&&run.type===id?' active':''}" data-type="${id}" title="${t.label}"><span class="k">${t.key}</span><span class="l">${t.short}</span><span class="lim">&lt; ${t.limit} s</span></button>`).join('');
+  $('btnR4P').disabled=!run;
+}
+function updateClock(){
+  if(VIEW) return;
+  const c=$('pacePanel');
+  if(run && player){
+    const el=player.time()-run.t0, lim=limitFor(run.type, S.two);
+    c.classList.add('running'); c.classList.toggle('over', el>=lim);
+    $('clockState').textContent=TYPES[run.type].label+(S.two?' (<2:00)':'')+', from '+tc(run.t0);
+    $('clockNum').innerHTML=(el<0?'−':'')+Math.abs(el).toFixed(1)+'<small>s</small>';
+    $('clockBar').style.width=Math.min(100,Math.max(0,el/lim*100))+'%';
+  } else {
+    c.classList.remove('running','over');
+    const last=S.pace[S.pace.length-1];
+    if(last){
+      $('clockState').textContent='Last: '+typeText(last);
+      $('clockNum').innerHTML=pdur(last).toFixed(1)+'<small>s</small>';
+      c.classList.toggle('over', isOver(last));
+      $('clockBar').style.width=Math.min(100,pdur(last)/limitFor(last.type,last.two)*100)+'%';
+    } else {
+      $('clockState').textContent='Ready to measure: 1 to 4 when a play ends';
+      $('clockNum').innerHTML='0.0<small>s</small>'; $('clockBar').style.width='0';
+    }
+  }
+}
+function renderStats(){
+  $('stats').innerHTML=STATS.map(st=>{
+    const v=S.pace.filter(st.f).map(pdur), lim=limitOfStat(st);
+    const avg=v.length ? v.reduce((a,b)=>a+b,0)/v.length : null;
+    const cls=avg==null ? 'none' : (avg<lim ? 'ok' : 'bad');
+    const limCell = VIEW ? '&lt; '+lim+' s' : `&lt; <input data-lim="${st.id}" value="${lim}" inputmode="decimal" aria-label="Limit for ${st.label}"> s`;
+    return `<tr class="${st.main?'main':''}"><td>${st.label}</td><td class="lim">${limCell}</td><td class="n">n ${v.length}</td><td class="v ${cls}">${avg==null?'—':avg.toFixed(2)}</td></tr>`;
+  }).join('');
+}
+function renderPaceLog(){
+  $('cntPace').textContent=S.pace.length;
+  const list=[...S.pace].sort((a,b)=>a.t0-b.t0);
+  if(!list.length){
+    $('paceWrap').innerHTML = VIEW ? '<div class="emptylog">This review has no pace measurements.</div>'
+      : '<div class="emptylog">No measurements yet. When a play ends, press 1, 2, 3 or 4 for the situation, and Enter when you see the ready for play signal.</div>';
+    return;
+  }
+  const opts=id=>Object.entries(TYPES).map(([k,t])=>`<option value="${k}"${k===id?' selected':''}>${t.label}</option>`).join('');
+  $('paceWrap').innerHTML=`<table class="entries pl"><thead><tr><th>Timecode</th><th>Half</th><th>Type</th><th>2 min</th><th>Pace</th>${VIEW?'':'<th>In review</th>'}<th style="width:40%">Comment</th>${VIEW?'':'<th></th>'}</tr></thead><tbody>`+
+    list.map(e=>{
+      const over=isOver(e);
+      if(VIEW) return `<tr data-pid="${e.id}" class="${over?'isover':''}"><td><button class="tcb" data-pact="jump">${tc(e.t0)}</button></td><td>${e.half===2?'2nd':'1st'}</td><td>${TYPES[e.type].label}</td><td>${e.two?'Yes':''}</td><td class="dur ${over?'bad':'ok'}">${pdur(e).toFixed(1)} s</td><td>${esc(paceComment(e))}</td></tr>`;
+      return `<tr data-pid="${e.id}" class="${over?'isover':''}">
+        <td><button class="tcb" data-pact="jump" title="Go to this moment">${tc(e.t0)}</button></td>
+        <td><select data-pact="half" aria-label="Half"><option value="1"${e.half===1?' selected':''}>1st</option><option value="2"${e.half===2?' selected':''}>2nd</option></select></td>
+        <td><select data-pact="type" aria-label="Measurement type">${opts(e.type)}</select></td>
+        <td><input type="checkbox" data-pact="two" ${e.two?'checked':''} aria-label="Last 2 minutes"></td>
+        <td class="dur ${over?'bad':'ok'}">${pdur(e).toFixed(1)} s</td>
+        <td><input type="checkbox" data-pact="rv" ${e.rv?'checked':''} aria-label="Include in the Game Review rows"></td>
+        <td><input class="cm${e.comment!=null?' edited':''}" data-pact="comment" value="${esc(paceComment(e))}" aria-label="Comment"></td>
+        <td class="acts">${e.comment!=null?'<button data-pact="reset" title="Back to the base comment">Reset</button>':''}<button class="del" data-pact="del">Delete</button></td></tr>`;
+    }).join('')+'</tbody></table>';
+}
+function renderPace(){ renderStats(); renderPaceLog(); }
+function renderHalf(){
+  if(VIEW) return;
+  const hf=S.half||1;
+  $('half1').setAttribute('aria-pressed', String(hf===1)); $('half2').setAttribute('aria-pressed', String(hf===2));
+  $('twoBox').classList.toggle('on', !!S.two); $('twoSwitch').setAttribute('aria-pressed', String(!!S.two));
+}
+
+/* ---------- timeline ---------- */
+let tlDur=0;
+function renderTimeline(){
+  const d = player && player.duration ? player.duration() : 0;
+  tlDur=d;
+  $('timeline').classList.toggle('empty', !d);
+  if(!d){ $('tlInner').innerHTML=''; return; }
+  const pct=x=>(Math.max(0,Math.min(d,x))/d*100).toFixed(3)+'%';
+  let h='';
+  if(S.start!=null) h+=`<div class="tl-pre" style="width:${pct(S.start)}"></div>`;
+  const firstH2=[...S.entries.filter(e=>e.half===2).map(e=>e.t), ...S.pace.filter(e=>e.half===2).map(e=>e.t0)].sort((a,b)=>a-b)[0];
+  if(firstH2!=null) h+=`<div class="tl-half" style="left:${pct(firstH2)}" title="2nd half"></div>`;
+  if(paceOn()) S.pace.forEach(e=>{ h+=`<div class="tl-pace${isOver(e)?' over':''}${e.rv?' rv':''}" data-t="${e.t0}" style="left:${pct(e.t0)};width:calc(${pct(e.t1)} - ${pct(e.t0)})" title="${tc(e.t0)}  ${esc(typeText(e))}  ${pdur(e).toFixed(1)} s"></div>`; });
+  if(reviewOn()) S.entries.forEach(e=>{ h+=`<div class="tl-play ${gradeOf(e.grade).k}" data-t="${e.t}" style="left:${pct(e.t)}" title="${tc(e.t)}  ${esc(e.grade)}  ${esc(posShort(e))}"></div>`; });
+  $('tlInner').innerHTML=h;
+}
+$('timeline').addEventListener('click',e=>{
+  if(!player || !tlDur) return;
+  const m=e.target.closest('[data-t]');
+  if(m) return jumpTo(+m.dataset.t);
+  const r=$('timeline').getBoundingClientRect();
+  player.seek((e.clientX-r.left)/r.width*tlDur); lastT=null;
+});
+
 /* ---------- play form ---------- */
 function markPlay(){
   if(VIEW) return;
+  if(!reviewOn()){ toast('Review is off. Choose Review + Pace or Review at the top.'); return; }
   if(!player){ toast('Load a video first.', {err:true}); return; }
   const t=Math.round(player.time()*10)/10;
   if(S.start!=null && t<S.start){ toast('This point is before the game start.', {err:true}); return; }
@@ -733,6 +1089,7 @@ function markPlay(){
   pauseVideo();
   draft={editId:null, t, half:S.half||1, type:'', pos:[], app:'', grade:'', comment:''};
   renderForm(); renderLog();
+  if(settings.tab!=='plays') setTab('plays');
   if(document.activeElement) document.activeElement.blur();
 }
 function editPlay(id){
@@ -758,9 +1115,11 @@ function savePlay(again){
   if(document.activeElement) document.activeElement.blur();
 }
 function setHalf(n){
-  if((S.half||1)===n && !draft) return;
+  if(VIEW) return;
+  if((S.half||1)===n && !(draft && draft.half!==n)) return;
   S.half=n; if(draft) draft.half=n;
-  save(); renderForm(); toast((n===2?'2nd':'1st')+' half.');
+  if(S.two){ S.two=false; toast((n===2?'2nd':'1st')+' half. Last 2 minutes tag turned off.'); } else toast((n===2?'2nd':'1st')+' half.');
+  save(); renderHalf(); renderForm();
 }
 
 /* ---------- render ---------- */
@@ -776,7 +1135,10 @@ function renderForm(){
   const d=draft;
   $('form').disabled=!d;
   $('playHead').classList.toggle('active', !!d);
+  $('btnMark').hidden=!!d;
   $('btnRetime').style.visibility = d ? 'visible' : 'hidden';
+  const r4=d ? lastR4P() : null;
+  $('btnFromR4P').style.visibility = (d && r4!=null && Math.abs(r4-d.t)>0.2) ? 'visible' : 'hidden';
   if(!d){
     $('playState').textContent='Press M when a play worth a remark starts';
     $('playTc').innerHTML='—';
@@ -789,8 +1151,7 @@ function renderForm(){
     $('fApp').value=d.app||'';
     $('gradeHelp').textContent = d.grade ? d.grade+': '+gradeOf(d.grade).txt : '';
   }
-  const half = d ? d.half : (S.half||1);
-  $('fHalf').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.v===half)));
+  if(d) $('playState').textContent += ', '+(d.half===2?'2nd':'1st')+' half';
   $('fType').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(!!d && b.dataset.v===d.type)));
   $('fPos').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(!!d && d.pos.includes(b.dataset.v))));
   $('fGrade').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(!!d && b.dataset.v===d.grade)));
@@ -806,6 +1167,7 @@ function renderFilters(){
 }
 function renderLog(){
   $('metaCount').textContent=S.entries.length;
+  $('cntPlays').textContent=S.entries.length;
   renderFilters();
   const list=sorted().filter(matchesFilter);
   if(!S.entries.length){
@@ -852,7 +1214,7 @@ function renderNow(){
   const e=S.entries.find(x=>x.id===activeId);
   if(!e){
     $('nowCard').innerHTML = S.entries.length
-      ? `<div class="state">${S.entries.length} plays in this review</div><div class="txt" style="margin-top:8px">Press play or Next play. Each remark appears here when the video reaches it.</div>`
+      ? `<div class="state">${plural(S.entries.length,'play')} in this review</div><div class="txt" style="margin-top:8px">Press play or Next play. Each remark appears here when the video reaches it.</div>`
       : `<div class="state">No review loaded</div><div class="txt" style="margin-top:8px">Open the review file your supervisor sent you with Load review.</div>`;
     return;
   }
@@ -862,7 +1224,7 @@ function renderNow(){
     <div class="tags"><span class="gb ${g.k}" title="${esc(g.txt)}">${esc(x.grade)}</span><span class="tag">${esc(x.type)}</span>${x.pos.map(p=>`<span class="tag">${esc(posName(p))}</span>`).join('')}${x.app?`<span class="tag">${esc(x.app)}</span>`:''}</div>
     <div class="txt">${x.comment?esc(x.comment):'<span style="color:#71717A">No comment</span>'}</div></div>`; }).join('');
 }
-function renderAll(){ renderForm(); renderLog(); renderDetails(); renderMeta(); renderNow(); renderSwitches(); }
+function renderAll(){ renderHalf(); renderMeasure(); renderForm(); renderLog(); renderPace(); renderDetails(); renderMeta(); renderNow(); renderSwitches(); renderTimeline(); updateClock(); }
 function renderSwitches(){
   $('stopSwitch').setAttribute('aria-pressed', String(!!settings.stop)); $('stopBox').classList.toggle('on', !!settings.stop);
   $('capSwitch').setAttribute('aria-pressed', String(!!settings.cap)); $('capBox').classList.toggle('on', !!settings.cap);
@@ -872,6 +1234,10 @@ function renderSwitches(){
 function tick(){
   if(!player) return;
   const t=player.time();
+  if(run) updateClock();
+  const d=player.duration ? player.duration() : 0;
+  if(d && Math.abs(d-tlDur)>1) renderTimeline();
+  if(tlDur) $('tlHead').style.left=(Math.min(tlDur,t)/tlDur*100)+'%';
   $('tcNow').firstChild.nodeValue=tc(t);
   $('tcGame').textContent = S.start!=null ? (t>=S.start ? 'game '+tc(t-S.start) : 'pregame') : '';
   const list=sorted();
@@ -1011,7 +1377,79 @@ $('startInput').addEventListener('change',()=>{
 $('btnMark').onclick=markPlay;
 $('btnRetime').onclick=()=>{ if(!draft||!player) return; draft.t=Math.round(player.time()*10)/10; renderForm(); toast('Play moved to '+tc(draft.t)+'.'); };
 $('fType').addEventListener('click',e=>{ const b=e.target.closest('[data-v]'); if(!b||!draft) return; draft.type=b.dataset.v; renderForm(); });
-$('fHalf').addEventListener('click',e=>{ const b=e.target.closest('[data-v]'); if(!b) return; setHalf(+b.dataset.v); });
+$('half1').onclick=()=>setHalf(1); $('half2').onclick=()=>setHalf(2);
+$('twoSwitch').onclick=toggleTwo;
+$('btnFromR4P').onclick=()=>{ const r=lastR4P(); if(!draft||r==null) return; draft.t=Math.round(r*10)/10; if(player) player.seek(draft.t); renderForm(); toast('Play starts at the last ready for play, '+tc(draft.t)+'.'); };
+$('measure').addEventListener('click',e=>{ const b=e.target.closest('[data-type]'); if(b) startMeasure(b.dataset.type); });
+$('btnR4P').onclick=stopMeasure;
+$('paceWrap').addEventListener('click',e=>{
+  const btn=e.target.closest('[data-pact]'); if(!btn) return;
+  const ent=S.pace.find(x=>x.id===btn.closest('tr').dataset.pid); if(!ent) return;
+  const a=btn.dataset.pact;
+  if(a==='jump'){ if(player){ player.seek(ent.t0); lastT=null; } }
+  else if(a==='reset'){ ent.comment=null; save(); renderPaceLog(); }
+  else if(a==='del'){
+    const idx=S.pace.indexOf(ent); S.pace.splice(idx,1); lastDeletedPace={ent,idx}; save(); renderPace(); renderTimeline(); updateClock();
+    toast('Measurement at '+tc(ent.t0)+' deleted.',{undo:()=>{ if(lastDeletedPace){ S.pace.splice(lastDeletedPace.idx,0,lastDeletedPace.ent); lastDeletedPace=null; save(); renderPace(); renderTimeline(); updateClock(); $('toast').classList.remove('show'); } }});
+  }
+});
+$('paceWrap').addEventListener('change',e=>{
+  const el=e.target, row=el.closest('tr'); if(!row) return;
+  const ent=S.pace.find(x=>x.id===row.dataset.pid); if(!ent) return;
+  const a=el.dataset.pact;
+  if(a==='type') ent.type=el.value; else if(a==='two') ent.two=el.checked; else if(a==='half') ent.half=+el.value; else if(a==='rv') ent.rv=el.checked; else return;
+  save(); renderPace(); renderTimeline(); updateClock();
+});
+$('paceWrap').addEventListener('input',e=>{
+  const el=e.target; if(el.dataset.pact!=='comment') return;
+  const ent=S.pace.find(x=>x.id===el.closest('tr').dataset.pid); if(!ent) return;
+  ent.comment = el.value===autoComment(ent) ? null : el.value;
+  el.classList.toggle('edited', ent.comment!=null); save();
+});
+$('paceWrap').addEventListener('focusout',e=>{ if(e.target.dataset.pact==='comment') renderPaceLog(); });
+$('stats').addEventListener('change',e=>{
+  const inp=e.target.closest('[data-lim]'); if(!inp) return;
+  const v=parseFloat(String(inp.value).replace(',','.'));
+  if(!(v>0 && v<=600)){ toast('Enter a limit between 1 and 600 seconds.',{err:true}); renderStats(); return; }
+  limits[inp.dataset.lim]=Math.round(v*10)/10; settings.limits=Object.assign({},limits); saveSettings();
+  renderPace(); renderMeasure(); renderTimeline(); updateClock(); toast('Limit updated. All measurements and averages now use it.');
+});
+$('btnRvOver').onclick=()=>{ const l=S.pace.filter(isOver); if(!l.length) return toast('No measurements over the limit.'); l.forEach(e=>e.rv=true); save(); renderPace(); renderTimeline(); toast(l.length+' measurements over the limit ticked for the review.'); };
+$('btnClearPace').onclick=()=>{ if(!S.pace.length) return; if(confirm('Delete all '+S.pace.length+' pace measurements of this game? This cannot be undone.')){ S.pace=[]; save(); renderPace(); renderTimeline(); updateClock(); } };
+$('tmplInput').value=settings.tmpl||DEFAULT_TMPL;
+$('tmplInput').addEventListener('input',()=>{ settings.tmpl=$('tmplInput').value||DEFAULT_TMPL; saveSettings(); renderPaceLog(); });
+$('decSep').value=settings.dec; $('decSep').onchange=()=>{ settings.dec=$('decSep').value; saveSettings(); };
+$('scopeTl').value=settings.scopeTl; $('scopeTl').onchange=()=>{ settings.scopeTl=$('scopeTl').value; saveSettings(); };
+$('incPace').checked=!!settings.incPace; $('incPace').onchange=()=>{ settings.incPace=$('incPace').checked; saveSettings(); };
+$('btnCopyAvg').onclick=()=>{
+  const lines=STATS.map(st=>{ const v=S.pace.filter(st.f).map(pdur); return v.length ? (v.reduce((a,b)=>a+b,0)/v.length).toFixed(2).replace('.',settings.dec) : ''; });
+  copy(lines.join('\n'),'Averages copied in sheet order, Regular through Overall. Paste them at E7.');
+};
+$('btnCopyTl').onclick=()=>{
+  let l=[...S.pace].sort((a,b)=>a.t0-b.t0); if(settings.scopeTl==='over') l=l.filter(isOver);
+  if(!l.length) return toast('No measurements to copy with this selection.');
+  copy(l.map(e=>[e.half===2?'2nd Half':'1st Half', tempoType(e), (Math.round(pdur(e)*10)/10).toFixed(1).replace('.',settings.dec)].join('\t')).join('\n'), l.length+' rows copied for the Game Tempo Log. Paste them at column A.');
+};
+
+/* ---------- tabs and layout ---------- */
+function setTab(t){
+  if(t==='plays' && !reviewOn()) t='pace';
+  if(t==='pace' && !paceOn()) t='plays';
+  settings.tab=t; saveSettings();
+  document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===t)));
+  $('panePlays').hidden = t!=='plays'; $('panePace').hidden = t!=='pace';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+function applyLayout(){
+  const L = VIEW ? 'both' : settings.layout;
+  document.body.classList.toggle('no-pace', L==='review');
+  document.body.classList.toggle('no-review', L==='pace');
+  document.querySelectorAll('#layoutSeg [data-l]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.l===L)));
+  if(L==='review' && run) cancelMeasure();
+  if(L==='pace' && draft){ draft=null; renderForm(); }
+  setTab(settings.tab); renderTimeline();
+}
+document.querySelectorAll('#layoutSeg [data-l]').forEach(b=>b.onclick=()=>{ settings.layout=b.dataset.l; saveSettings(); applyLayout(); });
 $('fPos').addEventListener('click',e=>{
   const b=e.target.closest('[data-v]'); if(!b||!draft) return; const v=b.dataset.v;
   if(draft.pos.includes(v)) draft.pos=draft.pos.filter(x=>x!==v);
@@ -1063,13 +1501,20 @@ $('details').addEventListener('input',e=>{
 /* ---------- events: export ---------- */
 $('scopeRows').value=settings.scopeRows;
 $('scopeRows').onchange=()=>{ settings.scopeRows=$('scopeRows').value; saveSettings(); };
+function paceRowOf(e){
+  return [tc(e.t0), linkFormula({t:e.t0}), 'Mechanics', '', '', isOver(e)?'IM':'CM', cell(paceComment(e))].join('\t');
+}
 $('btnCopyRows').onclick=()=>{
-  const sc=settings.scopeRows, list=sorted().filter(e=> sc==='all' || e.half===+sc);
+  const sc=settings.scopeRows, inHalf=h=> sc==='all' || h===+sc;
+  const rows=sorted().filter(e=>inHalf(e.half)).map(e=>({t:e.t, half:e.half, line:rowOf(e)}));
+  const withPace = paceOn() && settings.incPace;
+  const pr = withPace ? S.pace.filter(e=>e.rv && inHalf(e.half)).map(e=>({t:e.t0, half:e.half, line:paceRowOf(e)})) : [];
+  const list=rows.concat(pr).sort((a,b)=>(a.half-b.half)||(a.t-b.t));
   if(!list.length) return toast('No plays to copy with this selection.');
   const lines=[]; let prev=null;
-  list.forEach(e=>{ if(sc==='all' && prev===1 && e.half===2) lines.push('END OF HALF'); lines.push(rowOf(e)); prev=e.half; });
+  list.forEach(e=>{ if(sc==='all' && prev===1 && e.half===2) lines.push('END OF HALF'); lines.push(e.line); prev=e.half; });
   const where = sc==='2' ? 'Paste them in column A, in the first row after END OF HALF.' : 'Paste them at A19.';
-  copy(lines.join('\n'), list.length+' plays copied. '+where);
+  copy(lines.join('\n'), rows.length+' plays'+(pr.length?' and '+pr.length+' pace rows':'')+' copied. '+where+(pr.length?' Fill in the position of the pace rows.':''));
 };
 $('btnCopyHead').onclick=()=>{
   const I=S.info, link=S.src && S.src.kind==='yt' ? S.src.url : '';
@@ -1095,7 +1540,7 @@ function fileName(){
 }
 $('btnBackup').onclick=()=>{
   if(!S.key) return toast('No review is open.');
-  const blob=new Blob([JSON.stringify({app:'ifaf-game-review',v:1,session:S},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({app:'ifaf-game-review',v:2,session:Object.assign({}, S, {limits:Object.assign({},limits), tmpl:settings.tmpl||DEFAULT_TMPL})},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fileName(); a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
@@ -1104,10 +1549,25 @@ $('restoreFile').onchange=async e=>{
   const f=e.target.files[0]; if(!f) return; e.target.value='';
   try{
     const d=JSON.parse(await f.text());
-    if(d.app!=='ifaf-game-review' || !d.session || !Array.isArray(d.session.entries)) throw 0;
-    if(d.v>1) toast('This review was made with a newer version of the tool. Some details may not show.',{err:true});
-    S=normalize(d.session); draft=null; activeId=null; save(); renderAll();
-    if(S.src && S.src.kind==='yt'){ $('ytUrl').value=S.src.url; setMode('yt'); loadYouTube(S.src.id); toast('Review loaded: '+S.entries.length+' plays.'); }
+    if(!d.session || !Array.isArray(d.session.entries)) throw 0;
+    if(d.app==='ifaf-game-pace'){
+      // A Game Pace backup: its measurements become the pace of this review.
+      if(VIEW) throw 0;
+      const ps=d.session;
+      const stored = ps.key ? loadSession(ps.key) : null;
+      S = stored || normalize({key:ps.key, src:ps.src, start:ps.start, half:ps.half||1});
+      if(!stored){ S.info.reviewer=settings.reviewer||''; S.info.supervisor=settings.supervisor||''; }
+      S.pace=ps.entries.map(normPace); if(S.start==null) S.start=ps.start;
+      draft=null; run=null; save(); renderAll();
+      if(S.src && S.src.kind==='yt'){ $('ytUrl').value=S.src.url; setMode('yt'); loadYouTube(S.src.id); }
+      else setMode('file');
+      return toast('Game Pace backup loaded: '+S.pace.length+' measurements.');
+    }
+    if(d.app!=='ifaf-game-review') throw 0;
+    if(d.v>2) toast('This review was made with a newer version of the tool. Some details may not show.',{err:true});
+    S=normalize(d.session); adoptReviewSettings(); draft=null; run=null; activeId=null; save(); renderAll();
+    if(VIEW && !S.entries.length && S.pace.length) setTab('pace');
+    if(S.src && S.src.kind==='yt'){ $('ytUrl').value=S.src.url; setMode('yt'); loadYouTube(S.src.id); toast('Review loaded: '+plural(S.entries.length,'play')+(S.pace.length?', '+plural(S.pace.length,'pace measurement'):'')+'.'); }
     else { setMode('file'); toast('Review loaded. Choose the video file of the game to continue.'); }
   }catch(err){ toast('That file is not a valid Game Review file.',{err:true}); }
 };
@@ -1128,10 +1588,12 @@ if(location.hash==='#about') showAbout(true);
 const TOUR=[
   {title:'Welcome to Game Review', targets:['srcBar'],
    body:'<p>This tool builds the play list of the IFAF game review sheet while you watch.</p><p>Paste the YouTube link of the game and press Load video. Then set the <strong>Game start</strong> under the video so pregame footage is ignored.</p>'},
+  {title:'Pace in the same pass', targets:['ctxBar','pacePanel'],
+   body:'<p>When a play ends, press <kbd>1</kbd> to <kbd>4</kbd> for the situation and <kbd>Enter</kbd> at the ready for play signal. Time is taken from the video, so pausing to write a remark does not affect it.</p><p><kbd>H</kbd> sets the half for both pace and plays; <kbd>T</kbd> tags the last two minutes.</p>'},
   {title:'Mark and grade a play', targets:['formPanel'],
    body:'<p>When a play deserves a remark, press <kbd>M</kbd>. The video pauses and the play opens here with its timecode.</p><p>Choose play type, positions, application and grade, write the comment and save with <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</p>'},
   {title:'Review and copy', targets:['logHead'],
-   body:'<p>Every play can be edited or deleted from the list. When you finish, copy the plays and paste them at A19 of the review sheet. Game details and notes have their own copy button at the bottom.</p><p>Your work saves automatically in this browser.</p>'},
+   body:'<p>The Plays and Pace tabs hold everything you logged, ready to edit. The timeline under the video shows where each remark and each pace measurement sits.</p><p>At the bottom, each copy button fills one block of the review sheet. Your work saves automatically in this browser.</p>'},
   {title:'Share with the officials', targets:['btnAbout','btnBackup','btnRestore'], place:'below-right',
    body:'<p><strong>Backup</strong> downloads the review file. Send it to the officials with the official view link, and they can replay your review with every remark in place.</p><p><strong>How it works</strong> has the full guide and every shortcut.</p>'}
 ];
@@ -1205,8 +1667,11 @@ document.addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey) return;
   switch(e.key){
     case 'm': case 'M': markPlay(); break;
-    case 'Escape': if(draft) cancelDraft(); else if(zoomLock){ zoomLock=false; applyZoom(); } break;
-    case 'h': case 'H': if(!VIEW) setHalf((draft?draft.half:(S.half||1))===1?2:1); break;
+    case 'Escape': if(cancelMeasure()) break; if(draft) cancelDraft(); else if(zoomLock){ zoomLock=false; applyZoom(); } break;
+    case '1': case '2': case '3': case '4': startMeasure(Object.keys(TYPES).find(k=>TYPES[k].key===e.key)); break;
+    case 'Enter': if(VIEW||!paceOn()) return; stopMeasure(); break;
+    case 't': case 'T': toggleTwo(); break;
+    case 'h': case 'H': if(!VIEW) setHalf((S.half||1)===1?2:1); break;
     case ' ': if(player){ player.toggle(); setTimeout(updatePlayBtn,150); } break;
     case 'ArrowLeft': nudge(e.shiftKey?-1:-5); break;
     case 'ArrowRight': nudge(e.shiftKey?1:5); break;
@@ -1237,7 +1702,7 @@ renderFormStatic();
 if(VIEW){
   document.title='IFAF Game Review, official view';
   $('btnLoad').textContent='Reload video';
-  try{ const raw=localStorage.getItem('review:viewer'); if(raw) S=normalize(JSON.parse(raw)); }catch(e){}
+  try{ const raw=localStorage.getItem('review:viewer'); if(raw){ S=normalize(JSON.parse(raw)); adoptReviewSettings(); } }catch(e){}
   renderAll(); setMode(S.src && S.src.kind==='file' ? 'file' : 'yt');
   if(S.src && S.src.kind==='yt') loadYouTube(S.src.id);
 } else {
@@ -1252,7 +1717,8 @@ if(VIEW){
   let seen=null; try{ seen=localStorage.getItem('review:tour'); }catch(e){}
   if(!seen && location.hash!=='#about') setTimeout(startTour, 400);
 }
-applyZoom();
+applyZoom(); applyLayout();
+if(VIEW && !S.entries.length && S.pace.length) setTab('pace');
 })();
 </script>
 </body>
