@@ -364,6 +364,7 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
     <div>Plays: <b id="metaCount">0</b></div>
     <button id="btnTour" class="edit-only" title="Show the quick tour again">Tour</button>
     <button id="btnAbout" class="navbtn" aria-pressed="false">How it works</button>
+    <button id="btnNew" class="edit-only" title="Clear everything and start a new review from zero">New review</button>
     <button id="btnBackup" class="edit-only" title="Download the review file. Also the file you send to the officials.">Backup</button>
     <button id="btnRestore" title="Open a review file">Load review</button>
     <input type="file" id="restoreFile" accept=".json,application/json" hidden>
@@ -597,6 +598,7 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
     <h3 id="a-workflow">Reviewer workflow</h3>
     <p>Load the game, set the game start, and watch. When a play deserves a remark, press <kbd>M</kbd>: the video pauses and a new play opens in the form with the current timecode. Choose Rules or Mechanics, one or more positions, the application code when it applies (usually for Rules), the grade, and write the comment. <kbd>Ctrl</kbd> + <kbd>Enter</kbd> saves. To remark on a second official in the same play, use <strong>Save + same play</strong>: it saves and opens a new remark with the same timecode, play type and half.</p>
     <p>Every play in the list can be edited or deleted. Edit loads it back into the form; while editing you can move it to the current video time. Delete has a short undo window. The position filter above the list shows the remarks for one official, together with the ones addressed to the whole crew, which helps when writing the notes for each position.</p>
+    <p><strong>New review</strong>, at the top, clears the plays, the pace measurements, the game details and notes, the video link and the game start, sets the half back to 1st and turns off the last two minutes tag, after asking for confirmation. Reviewer and supervisor are filled in again from the last values you used, since they rarely change. The cleared game is also forgotten in this browser, so opening its link again starts empty and does not bring back its Game Pace data. Other games you reviewed stay saved and reopen with their link.</p>
     <p>Game details (reviewer, supervisor, date, crew) and the general and per-position notes live at the bottom of the page. Reviewer and supervisor are remembered for the next game.</p>
 
     <h3 id="a-pace">Pace in the same pass</h3>
@@ -675,6 +677,7 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
 
     <h3 id="a-versions">Version history</h3>
     <div class="tablewrap"><table class="dtable"><tbody>
+      <tr><td>2.1</td><td>November 2026</td><td>New review button that clears the whole review and starts from zero.</td></tr>
       <tr><td>2.0</td><td>November 2026</td><td>Game Pace built in: pace strip with the same shortcuts, shared half, Pace tab with editable limits, In review option for measurements, tempo exports, automatic import of Game Pace data, timeline of plays and pace under the video, Review, Pace or both at the top.</td></tr>
       <tr><td>1.0</td><td>October 2026</td><td>First release. Play marking from the video, review sheet categories, editable list with position filter, game details and notes, copy to the review sheet, full screen and zoom, official view with stop at each play and comments over the video, autosave and backups.</td></tr>
     </tbody></table></div>
@@ -932,6 +935,7 @@ function openSession(key, src){
 // Game Pace runs on the same address, so its saved measurements for this video are readable here.
 function importPaceFromBrowser(){
   if(VIEW || !S.key || S.pace.length) return 0;
+  if((settings.noImport||[]).includes(S.key)) return 0;
   try{
     const raw=localStorage.getItem('pace:'+S.key); if(!raw) return 0;
     const ps=JSON.parse(raw); if(!ps || !Array.isArray(ps.entries) || !ps.entries.length) return 0;
@@ -1532,6 +1536,36 @@ $('btnPrev').onclick=()=>goPlay(-1);
 $('btnNext').onclick=()=>goPlay(1);
 $('stopSwitch').onclick=()=>{ settings.stop=!settings.stop; saveSettings(); renderSwitches(); };
 $('capSwitch').onclick=()=>{ settings.cap=!settings.cap; saveSettings(); renderSwitches(); tick(); };
+
+/* ---------- new review ---------- */
+function newReview(){
+  const hasData = S.entries.length || S.pace.length || S.key;
+  if(hasData){
+    const parts=[];
+    if(S.entries.length) parts.push(plural(S.entries.length,'play'));
+    if(S.pace.length) parts.push(plural(S.pace.length,'pace measurement'));
+    const what = parts.length ? parts.join(' and ')+', game details, notes and the video' : 'the game details, notes and the video';
+    if(!confirm('Start a new review from zero?\n\nThis clears '+what+' from this browser. It cannot be undone, so use Backup first if you want to keep this review.')) return;
+  }
+  // Forget the current game in this browser, and do not bring its Game Pace data back if it is opened again.
+  if(S.key){
+    try{ localStorage.removeItem('review:'+S.key); localStorage.removeItem('review:last'); }catch(e){}
+    settings.noImport=[...new Set([...(settings.noImport||[]), S.key])].slice(-50); saveSettings();
+  }
+  if(document.fullscreenElement) document.exitFullscreen();
+  teardown();
+  S=blankState(); S.info.reviewer=settings.reviewer||''; S.info.supervisor=settings.supervisor||'';
+  draft=null; run=null; activeId=null; lastT=null; lastDeleted=null; lastDeletedPace=null; filter='all';
+  zoomHeld=false; zoomLock=false; applyZoom();
+  $('ytUrl').value=''; setMode('yt');
+  $('emptyMsg').style.display='flex'; $('emptyMsg').textContent='Paste the game link to get started.';
+  $('tcNow').firstChild.nodeValue='0:00:00'; $('tcGame').textContent='';
+  tlDur=0; updatePlayBtn(); renderAll(); setTab(reviewOn()?'plays':'pace');
+  window.scrollTo({top:0, behavior:'smooth'});
+  toast('Ready for a new review. Paste the game link to start.');
+  $('ytUrl').focus();
+}
+$('btnNew').onclick=newReview;
 
 /* ---------- backup and load ---------- */
 function fileName(){
