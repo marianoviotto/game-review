@@ -167,6 +167,8 @@ table.entries{width:100%;border-collapse:collapse;min-width:900px}
 .entries tr.sep td{padding:6px 8px;font-family:var(--cond);font-weight:600;font-size:15px;color:var(--muted);background:var(--bg2);letter-spacing:.3px}
 .entries .tcb{font-family:var(--cond);font-weight:600;font-size:19px;background:none;border:0;padding:0 4px;color:var(--text);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:4px;font-variant-numeric:tabular-nums}
 .entries .tcb:hover{color:var(--gold-hi);text-decoration-color:var(--gold)}
+.entries .ytl{display:block;font-size:11px;color:var(--muted);margin:2px 0 0 4px;text-decoration:none}
+.entries .ytl:hover{color:var(--gold-hi);text-decoration:underline}
 .entries .cmt{white-space:pre-wrap;line-height:1.5;color:#E4E4E7;min-width:300px}
 .entries .cmt.none{color:#71717A;font-style:italic}
 .entries .pos{white-space:nowrap}
@@ -640,7 +642,8 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
 
     <h3 id="a-limits">Assumptions and limitations</h3>
     <p>The categories (play type, positions, application codes and grades) mirror the review sheet in use in October 2026. Changing them requires a code change, described below.</p>
-    <p>Some channels disable playback outside YouTube; local file mode plays a downloaded copy with the same tools, but the copied links then have no video address. Since 2025 YouTube rejects embedded players on pages without a web origin, so the tool must be opened from its published address and not from a file on disk.</p>
+    <p>Some videos cannot play outside YouTube, because the channel or a rights holder blocked it; NFL content in flag football broadcasts is a common case. The tool then offers <strong>Use a local file</strong>: it switches to local file mode keeping the YouTube link, and plays a copy of the video from your computer. The review stays tied to the YouTube video, so the links in the sheet keep pointing to each play on YouTube. The same works by hand: in local file mode, paste the YouTube link before choosing the file. Without a link, a local file review has no links in the sheet. Ask the event organizer or IFAF for the original file rather than downloading it from YouTube.</p>
+    <p>An official who opens a review made from a file is asked for the same file. Without it, the YouTube link under each timecode opens that moment on YouTube. Since 2025 YouTube rejects embedded players on pages without a web origin, so the tool must be opened from its published address and not from a file on disk.</p>
     <p>Reviews are stored in the browser where they were made. Backups are the way to move them to another computer or hand them to someone else.</p>
 
     <h3 id="a-data">Data model and storage</h3>
@@ -648,6 +651,7 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
 <pre><code>{
   "key": "yt:-1iW9TCiZA0",
   "src": { "kind": "yt", "id": "-1iW9TCiZA0", "url": "https://www.youtube.com/watch?v=-1iW9TCiZA0" },
+                            // plus "file": {name, size} when played from a local copy
   "start": 338,             // game start in video seconds, or null
   "half": 1,                // half applied to new plays and measurements
   "two": false,             // last two minutes tag on
@@ -677,6 +681,7 @@ input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px}
 
     <h3 id="a-versions">Version history</h3>
     <div class="tablewrap"><table class="dtable"><tbody>
+      <tr><td>2.2</td><td>December 2026</td><td>Videos blocked outside YouTube: local file playback linked to the YouTube link, so the sheet keeps its links; YouTube link under each timecode in the list; the official view asks for the same file.</td></tr>
       <tr><td>2.1</td><td>November 2026</td><td>New review button that clears the whole review and starts from zero.</td></tr>
       <tr><td>2.0</td><td>November 2026</td><td>Game Pace built in: pace strip with the same shortcuts, shared half, Pace tab with editable limits, In review option for measurements, tempo exports, automatic import of Game Pace data, timeline of plays and pace under the video, Review, Pace or both at the top.</td></tr>
       <tr><td>1.0</td><td>October 2026</td><td>First release. Play marking from the video, review sheet categories, editable list with position filter, game details and notes, copy to the review sheet, full screen and zoom, official view with stop at each play and comments over the video, autosave and backups.</td></tr>
@@ -847,9 +852,11 @@ let toastTimer;
 function toast(msg, opts={}){
   const t=$('toast'); $('toastMsg').textContent=msg;
   t.classList.toggle('err', !!opts.err);
-  const act=$('toastAct'); act.hidden=!opts.undo; act.onclick=opts.undo||null;
+  const fn=opts.undo || (opts.action && opts.action.fn);
+  const act=$('toastAct'); act.hidden=!fn; act.textContent=opts.undo ? 'Undo' : (opts.action ? opts.action.label : '');
+  act.onclick = fn ? ()=>{ t.classList.remove('show'); fn(); } : null;
   t.classList.add('show'); clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>t.classList.remove('show'), opts.undo?6000:2800);
+  toastTimer=setTimeout(()=>t.classList.remove('show'), opts.action ? 15000 : (opts.undo?6000:2800));
 }
 
 /* ---------- players (same adapter as Game Pace) ---------- */
@@ -875,10 +882,18 @@ function ytIdFrom(url){
 }
 function ytError(code){
   const msgs={2:'The link is not valid.',5:'The player could not load this video.',100:'The video does not exist or is private.',
-    101:'The channel does not allow this video to play outside YouTube. Download it and use local file mode.',
-    150:'The channel does not allow this video to play outside YouTube. Download it and use local file mode.',
+    101:BLOCKED, 150:BLOCKED,
     153:'YouTube rejected the player because the page has no web origin. Open the GitHub Pages version.'};
-  toast(msgs[code]||('YouTube returned error '+code+'.'), {err:true});
+  const blocked = code===101 || code===150;
+  toast(msgs[code]||('YouTube returned error '+code+'.'), blocked ? {err:true, action:{label:'Use a local file', fn:useLocalLinked}} : {err:true});
+}
+const BLOCKED='This video cannot play outside YouTube: the channel or a rights holder (the NFL, for example) blocked it. Keep the YouTube link and play your own copy of the video: links in the sheet still work.';
+// Switch to local file mode keeping the YouTube link, so the review stays tied to that video.
+function useLocalLinked(){
+  setMode('file');
+  if(VIEW){ $('localFile').click(); return; }
+  if(S.src && S.src.kind==='yt' && !ytIdFrom($('ytUrl').value)) $('ytUrl').value=S.src.url;
+  $('localFile').click();
 }
 function loadYouTube(id){
   teardown();
@@ -906,6 +921,7 @@ function loadYouTube(id){
     };
   }).catch(()=>{ $('emptyMsg').textContent='Could not load the YouTube player. Check your internet connection.'; });
 }
+function fileAskMsg(){ return 'This review was made with the video file '+S.src.file.name+'. Choose your copy of it with Choose video file. Without it, the YouTube link next to each timecode opens that moment on YouTube.'; }
 function loadLocal(file){
   teardown();
   const v=document.createElement('video');
@@ -1161,6 +1177,10 @@ function renderForm(){
   $('fGrade').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(!!d && b.dataset.v===d.grade)));
   $('appHint').textContent = d && d.type==='Rules' ? 'usually set for Rules' : 'optional';
 }
+function ytLink(t){
+  if(!S.src || S.src.kind!=='yt') return '';
+  return `<a class="ytl" href="${esc(S.src.url+'&t='+Math.floor(t))}" target="_blank" rel="noopener" title="Open this moment on YouTube">YouTube</a>`;
+}
 function posShort(e){ return e.pos.map(p=>p==='C'?'Crew':p).join(', '); }
 function matchesFilter(e){ return filter==='all' || e.pos.includes(filter) || (filter!=='C' && e.pos.includes('C')); }
 function renderFilters(){
@@ -1188,7 +1208,7 @@ function renderLog(){
     const g=gradeOf(e.grade);
     const cls=[e.id===activeId?'now':'', draft&&draft.editId===e.id?'editing':''].join(' ');
     html+=`<tr data-id="${e.id}" class="${cls}">
-      <td><button class="tcb" data-act="jump" title="Go to this moment">${tc(e.t)}</button></td>
+      <td style="white-space:nowrap"><button class="tcb" data-act="jump" title="Go to this moment">${tc(e.t)}</button>${ytLink(e.t)}</td>
       <td>${esc(e.type)}</td>
       <td class="pos" title="${esc(e.pos.map(posName).join(', '))}">${esc(posShort(e))}</td>
       <td class="app">${esc(e.app)}</td>
@@ -1342,19 +1362,29 @@ $('modeYt').onclick=()=>setMode('yt');
 $('modeFile').onclick=()=>setMode('file');
 function setMode(m){
   mode=m; $('modeYt').setAttribute('aria-pressed',m==='yt'); $('modeFile').setAttribute('aria-pressed',m==='file');
-  $('ytUrl').style.display = m==='yt' ? '' : 'none';
+  $('ytUrl').placeholder = m==='yt' ? 'Paste the YouTube link of the game' : 'YouTube link of the game (optional: keeps the links in the sheet)';
   $('btnLoad').textContent = m==='yt' ? (VIEW ? 'Reload video' : 'Load video') : 'Choose video file';
-  if(!player) $('emptyMsg').textContent = VIEW ? 'Load the review file with Load review, at the top right.' : (m==='yt' ? 'Paste the game link to get started.' : 'Choose the game video file.');
+  if(!player) $('emptyMsg').textContent = VIEW ? (S.src && S.src.file && m==='file' ? fileAskMsg() : 'Load the review file with Load review, at the top right.') : (m==='yt' ? 'Paste the game link to get started.' : 'Choose the game video file. If the game is on YouTube, paste its link too, so the sheet keeps the links to each play.');
 }
 $('btnLoad').onclick=()=>{
   if(mode==='file') return $('localFile').click();
   if(VIEW){ if(S.src && S.src.kind==='yt') loadYouTube(S.src.id); else toast('Load the review file first.',{err:true}); return; }
+  if(S.src && S.src.file && S.src.kind==='yt' && ytIdFrom($('ytUrl').value)===S.src.id){ delete S.src.file; save(); }
   loadFromInput();
 };
 $('ytUrl').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); loadFromInput(); $('ytUrl').blur(); } });
 $('localFile').onchange=e=>{
   const f=e.target.files[0]; if(!f) return;
-  if(!VIEW) openSession('file:'+f.name+':'+f.size, {kind:'file', name:f.name});
+  if(!VIEW){
+    const id=ytIdFrom($('ytUrl').value);
+    if(id){
+      // Linked: the review belongs to the YouTube video, the image comes from the file.
+      openSession('yt:'+id, {kind:'yt', id, url:'https://www.youtube.com/watch?v='+id, file:{name:f.name, size:f.size}});
+      toast('Playing '+f.name+', linked to the YouTube video. Links in the sheet keep working.');
+    } else openSession('file:'+f.name+':'+f.size, {kind:'file', name:f.name});
+  } else if(S.src && S.src.file && S.src.file.name!==f.name){
+    toast('This file is not the one used in the review ('+S.src.file.name+'). If the timecodes do not match, check you have the same video.', {err:true});
+  }
   loadLocal(f); e.target.value='';
 };
 
@@ -1518,7 +1548,7 @@ $('btnCopyRows').onclick=()=>{
   const lines=[]; let prev=null;
   list.forEach(e=>{ if(sc==='all' && prev===1 && e.half===2) lines.push('END OF HALF'); lines.push(e.line); prev=e.half; });
   const where = sc==='2' ? 'Paste them in column A, in the first row after END OF HALF.' : 'Paste them at A19.';
-  copy(lines.join('\n'), rows.length+' plays'+(pr.length?' and '+pr.length+' pace rows':'')+' copied. '+where+(pr.length?' Fill in the position of the pace rows.':''));
+  copy(lines.join('\n'), plural(rows.length,'play')+(pr.length?' and '+plural(pr.length,'pace row'):'')+' copied. '+where+(pr.length?' Fill in the position of the pace rows.':''));
 };
 $('btnCopyHead').onclick=()=>{
   const I=S.info, link=S.src && S.src.kind==='yt' ? S.src.url : '';
@@ -1601,7 +1631,8 @@ $('restoreFile').onchange=async e=>{
     if(d.v>2) toast('This review was made with a newer version of the tool. Some details may not show.',{err:true});
     S=normalize(d.session); adoptReviewSettings(); draft=null; run=null; activeId=null; save(); renderAll();
     if(VIEW && !S.entries.length && S.pace.length) setTab('pace');
-    if(S.src && S.src.kind==='yt'){ $('ytUrl').value=S.src.url; setMode('yt'); loadYouTube(S.src.id); toast('Review loaded: '+plural(S.entries.length,'play')+(S.pace.length?', '+plural(S.pace.length,'pace measurement'):'')+'.'); }
+    if(S.src && S.src.kind==='yt' && S.src.file){ $('ytUrl').value=S.src.url; teardown(); setMode('file'); $('emptyMsg').style.display='flex'; $('emptyMsg').textContent = VIEW ? fileAskMsg() : 'Choose the file '+S.src.file.name+' with Choose video file to continue the review.'; toast('Review loaded: '+plural(S.entries.length,'play')+'. Choose the video file to play it.'); }
+    else if(S.src && S.src.kind==='yt'){ $('ytUrl').value=S.src.url; setMode('yt'); loadYouTube(S.src.id); toast('Review loaded: '+plural(S.entries.length,'play')+(S.pace.length?', '+plural(S.pace.length,'pace measurement'):'')+'.'); }
     else { setMode('file'); toast('Review loaded. Choose the video file of the game to continue.'); }
   }catch(err){ toast('That file is not a valid Game Review file.',{err:true}); }
 };
@@ -1737,15 +1768,16 @@ if(VIEW){
   document.title='IFAF Game Review, official view';
   $('btnLoad').textContent='Reload video';
   try{ const raw=localStorage.getItem('review:viewer'); if(raw){ S=normalize(JSON.parse(raw)); adoptReviewSettings(); } }catch(e){}
-  renderAll(); setMode(S.src && S.src.kind==='file' ? 'file' : 'yt');
-  if(S.src && S.src.kind==='yt') loadYouTube(S.src.id);
+  renderAll(); setMode(S.src && (S.src.kind==='file' || S.src.file) ? 'file' : 'yt');
+  if(S.src && S.src.kind==='yt' && !S.src.file) loadYouTube(S.src.id);
 } else {
   renderAll();
   const lastKey=(()=>{ try{ return localStorage.getItem('review:last'); }catch(e){ return null; } })();
   const st=lastKey && loadSession(lastKey);
   if(st){
     S=st; renderAll();
-    if(st.src && st.src.kind==='yt'){ $('ytUrl').value=st.src.url; loadYouTube(st.src.id); }
+    if(st.src && st.src.kind==='yt' && st.src.file){ $('ytUrl').value=st.src.url; setMode('file'); $('emptyMsg').textContent='Choose the file '+st.src.file.name+' again to continue the review.'; }
+    else if(st.src && st.src.kind==='yt'){ $('ytUrl').value=st.src.url; loadYouTube(st.src.id); }
     else if(st.src && st.src.kind==='file'){ setMode('file'); $('emptyMsg').textContent='Choose the file '+st.src.name+' again to continue the review.'; }
   }
   let seen=null; try{ seen=localStorage.getItem('review:tour'); }catch(e){}
